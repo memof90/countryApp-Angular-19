@@ -1,1 +1,17 @@
-<p>by-country-page works!</p>
+<header class="bg-lime-600 py-3">
+  <div class="max-w-4xl mx-auto flex justify-between">
+    <h1 class="text-lg font-bold text-white uppercase">By Country</h1>
+  </div>
+</header>
+
+<div class="flex flex-col">
+  <div>
+    <shared-searchbox
+      (onValue)="searchByCountry($event)"
+      placeholder="search"
+    ></shared-searchbox>
+  </div>
+  <div class="mt-5">
+    <countries-table [countries]="countries"></countries-table>
+  </div>
+</div>
