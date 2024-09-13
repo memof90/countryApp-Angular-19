@@ -1,4 +1,5 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { debounceTime, Subject, Subscription } from 'rxjs';
 
 @Component({
   selector: 'shared-searchbox',
@@ -6,13 +7,19 @@ import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@
   styles: [
   ]
 })
-export class SearchboxComponent {
+export class SearchboxComponent implements OnInit, OnDestroy {
+
+  private debouncer: Subject<String> = new Subject<String>();
+  private debouncerSuscription?: Subscription;
 
   @ViewChild('txtTagInput')
   tagInput!: ElementRef<HTMLInputElement>;
 
   @Output()
-  public onValue: EventEmitter<string> = new EventEmitter();
+  public onValue: EventEmitter<String> = new EventEmitter();
+
+  @Output()
+  public onDebounce: EventEmitter<String> = new EventEmitter();
 
   @Input()
   public placeholder: string = '';
@@ -23,4 +30,21 @@ export class SearchboxComponent {
     console.log({newTag})
   }
 
+  onKeyPress(searchTerm: string) {
+    this.debouncer.next(searchTerm);
+  }
+
+  ngOnInit(): void {
+   this.debouncerSuscription = this.debouncer
+    .pipe(
+      debounceTime(300)
+    )
+    .subscribe( value => {
+      this.onDebounce.emit(value);
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.debouncerSuscription?.unsubscribe();
+  }
 }

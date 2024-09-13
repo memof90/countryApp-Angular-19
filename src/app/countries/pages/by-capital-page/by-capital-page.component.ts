@@ -9,12 +9,15 @@ import { Country } from '../../interfaces/countries';
 })
 export class ByCapitalPageComponent {
   public countries: Country[] = [];
+  public isLoading: boolean = false;
 
   constructor(private countriesService: CountriesService) {}
 
-  searchByCapital(term: string): void {
+  searchByCapital(term: String): void {
+    this.isLoading = true;
     this.countriesService.searchCapital(term).subscribe((countries) => {
       this.countries = countries;
+      this.isLoading = false;
     });
   }
 }

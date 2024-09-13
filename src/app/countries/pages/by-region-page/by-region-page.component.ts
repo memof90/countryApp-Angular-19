@@ -14,7 +14,7 @@ export class ByRegionPageComponent {
 
   constructor(private countriesService: CountriesService) {}
 
-  searchByCountry(term: string): void {
+  searchByCountry(term: String): void {
     this.countriesService.searchRegion(term).subscribe((countries) => {
       this.countries = countries;
     });

@@ -12,7 +12,7 @@ export class ByCountryPageComponent {
 
   constructor(private countriesService: CountriesService) {}
 
-  searchByCountry(term: string): void {
+  searchByCountry(term: String): void {
     this.countriesService.searchCountry(term).subscribe((countries) => {
       this.countries = countries;
     });
