@@ -9,6 +9,7 @@
     <!-- (onValue)="searchByCapital($event)" -->
     <shared-searchbox
       (onDebounce)="searchByCapital($event)"
+      [initialValue]="initialValue"
       placeholder="search"
     ></shared-searchbox>
   </div>

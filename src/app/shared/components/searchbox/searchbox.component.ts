@@ -24,6 +24,9 @@ export class SearchboxComponent implements OnInit, OnDestroy {
   @Input()
   public placeholder: string = '';
 
+  @Input()
+  public initialValue: String = '';
+
   searchTag(value: string) {
     const newTag = this.tagInput.nativeElement.value;
     this.onValue.emit(value);
